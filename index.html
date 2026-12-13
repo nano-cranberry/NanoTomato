@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NanoTomato | Homework first, distractions later</title>
+  <meta name="description" content="NanoTomato blocks the apps you find distracting until you show proof your homework is done, with cozy lofi Pomodoro timers.">
+  <meta name="theme-color" content="#FBF3E4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C18 14 6 23 6 38s12 22 26 22 26-7 26-22-12-24-26-24z' fill='%23C9533F'/%3E%3Cpath d='M32 17c-3-4-9-6-14-4 4 1 7 3 9 5-5 0-9 2-11 5 5-1 10-1 16 0 6-1 11-1 16 0-2-3-6-5-11-5 2-2 5-4 9-5-5-2-11 0-14 4z' fill='%237E9A6A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Reusable drawings (icons + tomato) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="tomato" viewBox="0 0 64 64">
+      <path d="M32 14C18 14 6 23 6 38s12 22 26 22 26-7 26-22-12-24-26-24z" fill="#C9533F"/>
+      <ellipse cx="19" cy="31" rx="4.5" ry="8" fill="#FFF8EE" opacity=".28" transform="rotate(-25 19 31)"/>
+      <path d="M32 17c-3-4-9-6-14-4 4 1 7 3 9 5-5 0-9 2-11 5 5-1 10-1 16 0 6-1 11-1 16 0-2-3-6-5-11-5 2-2 5-4 9-5-5-2-11 0-14 4z" fill="#7E9A6A"/>
+      <path d="M32 18c0-5 1.5-8.5 4.5-10.5" stroke="#5E7A4E" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="15.5" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <rect x="3" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="16" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-note" viewBox="0 0 24 24">
+      <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="18" r="2.5" fill="currentColor"/>
+      <circle cx="16.5" cy="16" r="2.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="NanoTomato home">
+        <svg class="logo-mark" aria-hidden="true"><use href="#tomato"/></svg>
+        <span>NanoTomato</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#features">What it does</a>
+        <a href="#how">How it works</a>
+        <a href="#about">Why trust me</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Homework first.<br><span class="accent">Scrolling later.</span></h1>
+          <p class="hero-line">NanoTomato keeps your distracting apps locked until you show proof your work is done, with cozy lofi Pomodoro timers to help you get there.</p>
+          <button class="btn" type="button" id="download-btn">Download NanoTomato!</button>
+        </div>
+
+        <!-- Illustration of the app (decorative) -->
+        <div class="hero-art" aria-hidden="true">
+          <svg class="float-note n1"><use href="#i-note"/></svg>
+          <svg class="float-note n2"><use href="#i-note"/></svg>
+          <svg class="float-note n3"><use href="#i-note"/></svg>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="screen">
+              <p class="screen-label">Focus time</p>
+              <div class="timer">
+                <svg class="ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52"/>
+                  <circle class="ring-progress" cx="60" cy="60" r="52"/>
+                </svg>
+                <svg class="timer-tomato"><use href="#tomato"/></svg>
+              </div>
+              <div class="lofi-pill">
+                <span class="eq"><i></i><i></i><i></i><i></i></span>
+                lofi playing
+              </div>
+              <div class="apps">
+                <span class="tile t1"><svg><use href="#i-lock"/></svg></span>
+                <span class="tile t2"><svg><use href="#i-lock"/></svg></span>
+                <span class="tile t3"><svg><use href="#i-lock"/></svg></span>
+                <span class="tile t4"><svg><use href="#i-lock"/></svg></span>
+                <span class="tile t5"><svg><use href="#i-lock"/></svg></span>
+                <span class="tile t6"><svg><use href="#i-lock"/></svg></span>
+              </div>
+              <div class="proof-pill">
+                <svg><use href="#i-camera"/></svg>
+                Send proof to unlock
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What it does -->
+    <section class="section features" id="features">
+      <div class="wrap">
+        <h2 class="section-title reveal">What it does</h2>
+        <ul class="feature-list">
+          <li class="feature reveal">
+            <span class="feature-icon fi-1"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <p>Locks the apps you find distracting while you work.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="feature-icon fi-2"><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <p>Unlocks them only when you show proof your homework is done.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="feature-icon fi-3"><svg aria-hidden="true"><use href="#i-headphones"/></svg></span>
+            <p>Keeps you going with cozy lofi Pomodoro timers.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section class="section how" id="how">
+      <div class="wrap">
+        <h2 class="section-title reveal">How it works</h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Get NanoTomato</h3>
+            <p>Download it on your phone or laptop. It's completely free.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Pick your distractions</h3>
+            <p>Choose the apps that pull you away from your work, and NanoTomato locks them.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Focus, then show proof</h3>
+            <p>Start a lofi Pomodoro timer, finish your homework, then send a photo or screenshot of it to unlock your apps.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Why trust me -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <h2 class="section-title reveal">Why trust me?</h2>
+        <div class="about-card reveal">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <use href="#tomato"/>
+              <circle cx="25" cy="38" r="2.4" fill="#4A3228"/>
+              <circle cx="39" cy="38" r="2.4" fill="#4A3228"/>
+              <path d="M27.5 44c2.5 2.5 6.5 2.5 9 0" stroke="#4A3228" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <circle cx="20" cy="43" r="3" fill="#F2B39A" opacity=".8"/>
+              <circle cx="44" cy="43" r="3" fill="#F2B39A" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="about-text">
+            <p class="about-hello">Hi! My name is Chelsea and I'm twelve.</p>
+            <p>I made NanoTomato because it's something I needed to exist to actually get stuff done efficiently, which is a very important habit you should probably build whenever possible.</p>
+            <p>It's for people like me who struggle to finish work or tasks whenever distracting apps are within reach.</p>
+            <p class="about-sign">Chelsea, founder of NanoTomato</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap">
+        <h2 class="section-title reveal">Questions you might have</h2>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>Is NanoTomato free?<svg class="faq-icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Yes, it's fully free! Boosting your productivity shouldn't have to be a paid experience.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What devices does it work on?<svg class="faq-icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>NanoTomato works on phones and laptops.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I unlock my apps?<svg class="faq-icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Finish your homework, then send the app a photo or screenshot of it. That's your proof!</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What's a lofi Pomodoro timer?<svg class="faq-icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Pomodoro means working in short, focused blocks with little breaks in between. NanoTomato's timers come with calm lofi vibes to keep you company while you work.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
