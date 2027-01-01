@@ -2,21 +2,14 @@
 
 document.documentElement.classList.add("js");
 
-// "Download NanoTomato!" -> friendly coming-soon message
+// "Download NanoTomato!" -> opens the NanoTomato app
 (function () {
   var button = document.getElementById("download-btn");
-  var toast = document.getElementById("toast");
-  var hideTimer;
 
-  if (!button || !toast) return;
+  if (!button) return;
 
   button.addEventListener("click", function () {
-    toast.textContent = "NanoTomato is coming soon! Check back here to download it.";
-    toast.classList.add("show");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () {
-      toast.classList.remove("show");
-    }, 3500);
+    window.location.href = "app/";
   });
 })();
 
